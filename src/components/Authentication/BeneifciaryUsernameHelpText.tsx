@@ -7,7 +7,7 @@ import Icon from '../UI/Icon';
 import { useTranslation } from 'react-i18next';
 
 const styles = StyleSheet.create({
-  usernameHelp: { marginTop: 5, flexDirection: 'row', justifyContent: 'center' },
+  usernameHelp: { marginTop: 5, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' },
   usernameHelpText: { fontSize: 16 },
   usernameHelpTextOk: { color: colors.white },
   validIcon: { fontSize: 15, color: colors.primary },
