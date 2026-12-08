@@ -14,6 +14,12 @@ import ro from '../translations/ro';
 import ru from '../translations/ru';
 import ua from '../translations/ua';
 import et from '../translations/et';
+import am from '../translations/am';
+import ka from '../translations/ka';
+import ta from '../translations/ta';
+import bn from '../translations/bn';
+import so from '../translations/so';
+import swb from '../translations/swb';
 
 export interface Language {
   code: string;
@@ -36,6 +42,12 @@ const resources = {
   ua: { translation: ua },
   prs: { translation: prs },
   et: { translation: et },
+  am: { translation: am },
+  ka: { translation: ka },
+  ta: { translation: ta },
+  bn: { translation: bn },
+  so: { translation: so },
+  swb: { translation: swb },
 };
 
 i18n
@@ -62,11 +74,17 @@ export const allLanguages: Language[] = [
   { code: 'de', flag: 'DE', name: 'Deutsch' },
   { code: 'ua', flag: 'UA', name: 'український' },
   { code: 'pt', flag: 'PT', name: 'Português' },
-  { code: 'al', flag: 'AL', name: 'shqiptare' },
+  { code: 'al', flag: 'AL', name: 'shqip' },
   { code: 'it', flag: 'IT', name: 'Italiano' },
   { code: 'ps', flag: 'AF', name: 'پښتو' },
   { code: 'prs', flag: 'AF', name: 'دری' },
   { code: 'et', flag: 'ET', name: 'ትግርኛ' },
+  { code: 'am', flag: 'ET', name: 'አማርኛ' },
+  { code: 'ka', flag: 'GE', name: 'ქართული' },
+  { code: 'ta', flag: 'LK', name: 'தமிழ்' },
+  { code: 'bn', flag: 'BD', name: 'বাংলা' },
+  { code: 'so', flag: 'SO', name: 'Soomaali' },
+  { code: 'swb', flag: 'YT', name: 'Shimaore' },
 ];
 
 export default i18n;
