@@ -7,15 +7,20 @@ import Text from './Text';
 import Icon from './Icon';
 import { useTranslation } from 'react-i18next';
 
+const ICON_SLOT_WIDTH = 56;
+
 const styles = StyleSheet.create({
-  icon: { fontSize: 20, marginHorizontal: 16, color: colors.white },
-  label: { fontSize: 18, color: colors.white, textAlign: 'center', fontWeight: 'bold' },
+  icon: { fontSize: 20, marginHorizontal: 0, color: colors.white },
+  iconSlot: { width: ICON_SLOT_WIDTH, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  action: { alignSelf: 'stretch', width: ICON_SLOT_WIDTH, alignItems: 'center', justifyContent: 'center' },
+  label: { flex: 1, fontSize: 18, color: colors.white, textAlign: 'center', fontWeight: 'bold' },
   wrapper: {
     opacity: 0.6,
     paddingVertical: 17,
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
     flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 
@@ -41,25 +46,26 @@ const ProfileItemHeader: React.FC<Props> = ({
 
   return (
     <View style={[styles.wrapper, { backgroundColor: userColor }]}>
-      <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-between' }}>
-        <>{!iconName ? null : <Icon style={styles.icon} name={iconName} color={colors.gray} />}</>
-        <Text style={[styles.label, readOnly && { marginRight: '33%' }]}>{label}</Text>
-        {!readOnly ? (
+      <View style={styles.iconSlot}>
+        {!iconName ? null : <Icon style={styles.icon} name={iconName} color={colors.gray} />}
+      </View>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.iconSlot}>
+        {readOnly ? null : (
           <TouchableOpacity
+            style={styles.action}
             onPress={onPress}
             disabled={isUpdating}
             accessibilityRole='button'
             accessibilityLabel={`${t(showForm ? 'a11y_save' : 'a11y_edit')} ${t(label)}`}
             accessibilityState={{ busy: isUpdating, disabled: isUpdating }}>
-            <>
-              {isUpdating ? (
-                <ActivityIndicator size='small' color={colors.white} style={{ marginHorizontal: 16 }} />
-              ) : (
-                <Icon style={[styles.icon, showForm && { marginLeft: 18 }]} name={showForm ? 'save' : 'pen'} />
-              )}
-            </>
+            {isUpdating ? (
+              <ActivityIndicator size='small' color={colors.white} />
+            ) : (
+              <Icon style={styles.icon} name={showForm ? 'save' : 'pen'} />
+            )}
           </TouchableOpacity>
-        ) : null}
+        )}
       </View>
     </View>
   );
