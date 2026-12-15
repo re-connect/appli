@@ -11,6 +11,7 @@ import { colors } from '../../style';
 import ChatButton from '../../components/UI/ChatButton';
 import { backendUrl } from '../../appConstants';
 import DeviceInfo from "react-native-device-info";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface LoginScreenProps {
   navigation: NavigationProp<any, any>;
@@ -18,7 +19,7 @@ interface LoginScreenProps {
 
 const styles = StyleSheet.create({
   content: { flex: 1, zIndex: 1 },
-  languageSwitchContainer: { position: 'absolute', top: Platform.OS === 'ios' ? 40 : 20, right: 32, zIndex: 2 },
+  languageSwitchContainer: { position: 'absolute', right: 32, zIndex: 2 },
   versionsContainer: { left: 16, bottom: 16 },
 });
 
@@ -26,6 +27,9 @@ const LoginScreen: React.FC<LoginScreenProps> = () => {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('screen').height;
   const theme = React.useContext(ThemeContext);
+  // Keep the language selector below the status bar and the Dynamic Island.
+  const insets = useSafeAreaInsets();
+  const languageSwitchTop = Platform.OS === 'ios' ? Math.max(insets.top + 8, 40) : 20;
 
   return (
     <Screen>
@@ -40,7 +44,7 @@ const LoginScreen: React.FC<LoginScreenProps> = () => {
           width: screenWidth,
         }}
       />
-      <View style={styles.languageSwitchContainer}>
+      <View style={[styles.languageSwitchContainer, { top: languageSwitchTop }]}>
         <LanguageSwitch />
       </View>
       {config.env === 'prod' && <ChatButton />}
