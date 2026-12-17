@@ -27,13 +27,15 @@ const LoginScreen: React.FC<LoginScreenProps> = () => {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('screen').height;
   const theme = React.useContext(ThemeContext);
-  // Keep the language selector below the status bar and the Dynamic Island.
+  // On Android the app is drawn under the status bar: shift the whole page below it.
+  // On iOS the layout already accounts for the status bar and the Dynamic Island.
   const insets = useSafeAreaInsets();
-  const languageSwitchTop = Platform.OS === 'ios' ? Math.max(insets.top + 8, 40) : 20;
+  const contentTop = Platform.OS === 'android' ? insets.top : 0;
+  const languageSwitchTop = Platform.OS === 'ios' ? Math.max(insets.top + 8, 40) : insets.top + 20;
 
   return (
     <Screen>
-      <View style={styles.content}>
+      <View style={[styles.content, { paddingTop: contentTop }]}>
         <LoginForm />
       </View>
       <View
