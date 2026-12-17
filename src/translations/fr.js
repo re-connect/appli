@@ -89,6 +89,7 @@ export default {
   form_field_max_length: 'Veuillez entrer un {{field}} de moins de {{length}} caractères',
   form_field_min_length: "Veuillez entrer un {{field}} d'au moins {{length}} caractères",
   form_field_only_letters: "Veuillez n'entrer que des lettres",
+  language: 'Langue',
   last_name_lower: 'nom',
   last_name_required: 'Nom de famille *',
   last_name: 'Nom',

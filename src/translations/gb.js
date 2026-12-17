@@ -84,6 +84,7 @@ export default {
   form_field_max_length: 'Please enter less than {{length}} characters for {{field}}',
   form_field_min_length: 'Please enter at least {{length}} characters for {{field}}',
   form_field_only_letters: 'Please enter only letters',
+  language: 'Language',
   last_name_lower: 'last name',
   last_name_required: 'Last name *',
   last_name: 'Last name',
