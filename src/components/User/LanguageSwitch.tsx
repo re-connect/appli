@@ -58,9 +58,7 @@ const LanguageSwitch: React.FC = () => {
   const currentLanguage = allLanguages.find((language: Language) => language.code === currentLanguageCode);
 
   const selectLanguage = (code: string) => {
-    if (code !== currentLanguageCode) {
-      updateLocale(code);
-    }
+    updateLocale(code);
     openActions.setFalse();
   };
 
