@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Dimensions, Keyboard, Modal, StyleSheet, ScrollView, Text, View, TouchableOpacity } from 'react-native';
+import { Animated, Dimensions, Keyboard, Modal, StyleSheet, ScrollView, Text, View, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { colors } from '../../style';
 import Icon from './Icon';
@@ -17,12 +17,9 @@ const CustomModal: React.FC<{
   }
 
   return (
-    <>
-      {visible && <TouchableOpacity style={styles.opacityWrapper} accessible={false} importantForAccessibility='no' />}
-      <Modal visible={visible} onRequestClose={closeModal} animationType='slide' transparent>
-        <ModalContainer close={closeModal} header={<ModalHeaderTitle title={title} closeModal={closeModal} />}>{content}</ModalContainer>
-      </Modal>
-    </>
+    <Modal visible={visible} onRequestClose={closeModal} animationType='fade' transparent>
+      <ModalContainer close={closeModal} header={<ModalHeaderTitle title={title} closeModal={closeModal} />}>{content}</ModalContainer>
+    </Modal>
   );
 };
 
@@ -40,6 +37,13 @@ type ModalContainerProps = {
 export const ModalContainer: React.FunctionComponent<ModalContainerProps> = ({ header, children, close }) => {
   const marginInPx = 10;
   const [keyboardVisible, setKeyboardVisible] = React.useState<boolean>(false);
+  // The Modal fades in, so only the sheet slides up from the bottom of the screen.
+  // The Modal unmounts its content when hidden, so this runs again at each opening.
+  const sheetTranslateY = React.useRef(new Animated.Value(Dimensions.get('window').height)).current;
+
+  React.useEffect(() => {
+    Animated.timing(sheetTranslateY, { toValue: 0, duration: 300, useNativeDriver: true }).start();
+  }, [sheetTranslateY]);
 
   React.useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener( 'keyboardDidShow', () => setKeyboardVisible(true));
@@ -54,8 +58,10 @@ export const ModalContainer: React.FunctionComponent<ModalContainerProps> = ({ h
   return (
     // Both touchables only handle "tap outside to close": they must not group the modal
     // content into a single element for screen readers.
-    <TouchableOpacity style={{ flex: 1 }} onPress={() => close()} activeOpacity={1} accessible={false} importantForAccessibility='no'>
-      <View style={[styles.centeredView]}>
+    // The backdrop is drawn here, inside the Modal, so that it always covers the whole screen
+    // whatever the position of the component that opens the modal.
+    <TouchableOpacity style={styles.backdrop} onPress={() => close()} activeOpacity={1} accessible={false} importantForAccessibility='no'>
+      <Animated.View style={[styles.centeredView, { transform: [{ translateY: sheetTranslateY }] }]}>
         <TouchableOpacity
           style={{...styles.modalView, height: keyboardVisible ? '95%': 'auto'}}
           onPress={() => {}}
@@ -74,7 +80,7 @@ export const ModalContainer: React.FunctionComponent<ModalContainerProps> = ({ h
             {children}
           </ScrollView>
         </TouchableOpacity>
-      </View>
+      </Animated.View>
     </TouchableOpacity>
   );
 };
@@ -113,14 +119,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
-  opacityWrapper: {
+  backdrop: {
+    flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    position: 'absolute',
-    top: -100,
-    left: -8,
-    width: Dimensions.get('screen').width,
-    height: Dimensions.get('screen').height,
-    zIndex: 100,
   },
   closeButton: {
     position: 'absolute',
