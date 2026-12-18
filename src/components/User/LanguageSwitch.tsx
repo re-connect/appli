@@ -8,11 +8,10 @@ import { Language, allLanguages } from '../../services/translation';
 import { useUserLocale } from '../../hooks/UserHooks';
 import Icon from '../UI/Icon';
 import Flag from '../UI/Flag';
-import Separator from '../UI/Separator';
+import CustomModal from '../UI/CustomModal';
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'column',
     backgroundColor: colors.white,
     borderRadius: 4,
     borderWidth: 1,
@@ -35,6 +34,21 @@ const styles = StyleSheet.create({
     color: colors.darkGray,
     textAlign: 'center',
   },
+  row: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.darkGrayMoreTransparent,
+  },
+  rowName: {
+    flex: 1,
+    marginLeft: 16,
+    color: colors.darkGray,
+  },
+  rowNameSelected: {
+    fontWeight: 'bold',
+  },
 });
 
 const LanguageSwitch: React.FC = () => {
@@ -43,47 +57,47 @@ const LanguageSwitch: React.FC = () => {
   const { updateLocale, currentLanguageCode } = useUserLocale();
   const currentLanguage = allLanguages.find((language: Language) => language.code === currentLanguageCode);
 
+  const selectLanguage = (code: string) => {
+    updateLocale(code);
+    openActions.setFalse();
+  };
+
   return (
-    <TouchableOpacity style={styles.container} onPress={openActions.toggle} accessible={false} importantForAccessibility='no'>
+    <>
       <TouchableOpacity
-        style={styles.flag}
-        onPress={openActions.toggle}
+        style={[styles.container, styles.flag]}
+        onPress={openActions.setTrue}
         accessibilityRole='button'
-        accessibilityLabel={`${t('a11y_language')}, ${currentLanguage?.name ?? ''}`}
-        accessibilityState={{ expanded: open }}>
+        accessibilityLabel={`${t('a11y_language')}, ${currentLanguage?.name ?? ''}`}>
         <Flag code={currentLanguage?.flag ?? null} />
         <View style={styles.languageCodeContainer}>
           <Text style={styles.languageCode}>{currentLanguage?.name}</Text>
-          <Icon name={`chevron-${open ? 'up' : 'down'}`} color={colors.darkGray} size={16} />
+          <Icon name='chevron-down' color={colors.darkGray} size={16} />
         </View>
       </TouchableOpacity>
-      {!open ? null : (
-        <View>
-          {allLanguages.map(({ code, bcp47, flag, name }: Language) => {
-            if (code === currentLanguageCode) {
-              return null;
-            }
+      <CustomModal
+        visible={open}
+        setVisible={openActions.setValue}
+        title={t('language')}
+        content={allLanguages.map(({ code, bcp47, flag, name }: Language) => {
+          const isSelected = code === currentLanguageCode;
 
-            return (
-              <TouchableOpacity
-                accessibilityRole='button'
-                accessibilityLanguage={bcp47}
-                key={code}
-                style={styles.flag}
-                onPress={() => {
-                  updateLocale(code);
-                  openActions.setFalse();
-                }}>
-                <Flag code={flag} />
-                <View style={styles.languageCodeContainer}>
-                  <Text style={styles.languageCode}>{name}</Text>
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      )}
-    </TouchableOpacity>
+          return (
+            <TouchableOpacity
+              key={code}
+              style={styles.row}
+              onPress={() => selectLanguage(code)}
+              accessibilityRole='button'
+              accessibilityLanguage={bcp47}
+              accessibilityState={{ selected: isSelected }}>
+              <Flag code={flag} />
+              <Text style={[styles.rowName, isSelected && styles.rowNameSelected]}>{name}</Text>
+              {isSelected && <Icon name='check' color={colors.darkGray} size={16} />}
+            </TouchableOpacity>
+          );
+        })}
+      />
+    </>
   );
 };
 
