@@ -304,7 +304,7 @@ export const useUserLocale = (): {
   });
 
   const updateLocale = (locale: string) => {
-    if (locale) {
+    if (locale && locale !== currentLanguageCode) {
       setCurrentLanguageCode(locale);
       AsyncStorage.setItem('lastLanguage', locale);
       i18n.changeLanguage(locale);

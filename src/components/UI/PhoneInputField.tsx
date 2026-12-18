@@ -78,6 +78,7 @@ const PhoneInputField: React.FC<PhoneNumberType> = ({ handleChange, touched, val
           <PhoneInput
             filterProps={{ placeholder: t('choose_a_country'), style: { width: '100%' } }}
             placeholder={t('phone')}
+            textInputProps={{ accessibilityLabel: t('phone') }}
             ref={phoneInput}
             defaultValue={displayedValue}
             //@ts-ignore

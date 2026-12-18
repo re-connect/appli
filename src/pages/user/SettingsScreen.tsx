@@ -10,7 +10,6 @@ import { useLogout } from '../../hooks/UserHooks';
 import { colors } from '../../style';
 import Icon from '../../components/UI/Icon';
 import LogoSoliguide from '../../images/logo-soliguide.png'
-import { geniusSdkLicense } from '../../appConstants';
 
 const styles = StyleSheet.create({
   item: { padding: 16, borderBottomWidth: 1, borderColor: colors.darkGrayMoreTransparent },
@@ -64,7 +63,7 @@ const SettingsScreen: React.FC = () => {
       <FlatList
         data={items}
         renderItem={({ item: { onPress, name, image, color = colors.black, label, labelStyle } }) => (
-          <TouchableOpacity onPress={onPress}>
+          <TouchableOpacity onPress={onPress} accessibilityRole='button'>
             <View style={styles.item}>
               <View style={styles.itemContent}>
                 {image && <Image source={image} style={styles.itemImage} />}
@@ -77,7 +76,6 @@ const SettingsScreen: React.FC = () => {
         )}
         keyExtractor={item => item.label}
       />
-      <Text>{geniusSdkLicense.slice(-5)}</Text>
     </View>
   );
 };

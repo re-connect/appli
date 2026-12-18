@@ -14,9 +14,17 @@ import ro from '../translations/ro';
 import ru from '../translations/ru';
 import ua from '../translations/ua';
 import et from '../translations/et';
+import am from '../translations/am';
+import ka from '../translations/ka';
+import ta from '../translations/ta';
+import bn from '../translations/bn';
+import so from '../translations/so';
+import swb from '../translations/swb';
 
 export interface Language {
   code: string;
+  // BCP 47 tag for screen readers (app codes are not all valid language tags)
+  bcp47: string;
   flag: string;
   name: string;
 }
@@ -36,6 +44,12 @@ const resources = {
   ua: { translation: ua },
   prs: { translation: prs },
   et: { translation: et },
+  am: { translation: am },
+  ka: { translation: ka },
+  ta: { translation: ta },
+  bn: { translation: bn },
+  so: { translation: so },
+  swb: { translation: swb },
 };
 
 i18n
@@ -44,7 +58,7 @@ i18n
     compatibilityJSON: 'v3',
     initImmediate: true,
     resources,
-    lng: 'gb',
+    lng: 'fr',
     keySeparator: false,
     fallbackLng: 'gb',
     interpolation: {
@@ -53,20 +67,26 @@ i18n
   });
 
 export const allLanguages: Language[] = [
-  { code: 'fr', flag: 'FR', name: 'Français' },
-  { code: 'gb', flag: 'GB', name: 'English' },
-  { code: 'es', flag: 'ES', name: 'Español' },
-  { code: 'ar', flag: 'AR', name: 'عرب' },
-  { code: 'ro', flag: 'RO', name: 'Română' },
-  { code: 'ru', flag: 'RU', name: 'русский' },
-  { code: 'de', flag: 'DE', name: 'Deutsch' },
-  { code: 'ua', flag: 'UA', name: 'український' },
-  { code: 'pt', flag: 'PT', name: 'Português' },
-  { code: 'al', flag: 'AL', name: 'shqiptare' },
-  { code: 'it', flag: 'IT', name: 'Italiano' },
-  { code: 'ps', flag: 'AF', name: 'پښتو' },
-  { code: 'prs', flag: 'AF', name: 'دری' },
-  { code: 'et', flag: 'ET', name: 'ትግርኛ' },
+  { code: 'fr', bcp47: 'fr', flag: 'FR', name: 'Français' },
+  { code: 'gb', bcp47: 'en', flag: 'GB', name: 'English' },
+  { code: 'es', bcp47: 'es', flag: 'ES', name: 'Español' },
+  { code: 'ar', bcp47: 'ar', flag: 'AR', name: 'عرب' },
+  { code: 'ro', bcp47: 'ro', flag: 'RO', name: 'Română' },
+  { code: 'ru', bcp47: 'ru', flag: 'RU', name: 'русский' },
+  { code: 'de', bcp47: 'de', flag: 'DE', name: 'Deutsch' },
+  { code: 'ua', bcp47: 'uk', flag: 'UA', name: 'український' },
+  { code: 'pt', bcp47: 'pt', flag: 'PT', name: 'Português' },
+  { code: 'al', bcp47: 'sq', flag: 'AL', name: 'shqip' },
+  { code: 'it', bcp47: 'it', flag: 'IT', name: 'Italiano' },
+  { code: 'ps', bcp47: 'ps', flag: 'AF', name: 'پښتو' },
+  { code: 'prs', bcp47: 'prs', flag: 'AF', name: 'دری' },
+  { code: 'et', bcp47: 'ti', flag: 'ET', name: 'ትግርኛ' },
+  { code: 'am', bcp47: 'am', flag: 'ET', name: 'አማርኛ' },
+  { code: 'ka', bcp47: 'ka', flag: 'GE', name: 'ქართული' },
+  { code: 'ta', bcp47: 'ta', flag: 'LK', name: 'தமிழ்' },
+  { code: 'bn', bcp47: 'bn', flag: 'BD', name: 'বাংলা' },
+  { code: 'so', bcp47: 'so', flag: 'SO', name: 'Soomaali' },
+  { code: 'swb', bcp47: 'swb', flag: 'YT', name: 'Shimaore' },
 ];
 
 export default i18n;
